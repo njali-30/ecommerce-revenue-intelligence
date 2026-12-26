@@ -21,3 +21,13 @@ data/raw/*
 # System files
 .DS_Store
 Thumbs.db
+
+# Large row-level analytical reports
+reports/delivery_performance.csv
+reports/customer_behavior.csv
+
+# Keep processed datasets local
+data/processed/*.csv
+
+# Exclude row-level reports containing identifiers
+reports/seller_performance.csv
