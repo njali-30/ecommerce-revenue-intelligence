@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw datasets
+data/raw/*
+!data/raw/.gitkeep
+
+# Temporary files
+*.log
+*.tmp
+
+# Environment variables
+.env
+
+# System files
+.DS_Store
+Thumbs.db
