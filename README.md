@@ -6,7 +6,7 @@ An end-to-end e-commerce data analytics project focused on analyzing transaction
 
 The project uses the Brazilian E-Commerce Public Dataset by Olist to explore revenue trends, product performance, customer purchasing behaviour, regional sales, delivery performance, payment methods, seller performance, and customer satisfaction.
 
-The project is being developed using Python, PostgreSQL, SQL, Power BI, and DAX.
+The project uses Python, PostgreSQL, SQL, Power BI, and DAX.
 
 ## Business Objectives
 
@@ -31,8 +31,10 @@ The project is being developed using Python, PostgreSQL, SQL, Power BI, and DAX.
 - Seaborn
 
 **Database and Querying**
-- PostgreSQL
+- PostgreSQL 18
 - SQL
+- SQLAlchemy
+- psycopg2
 
 **Business Intelligence**
 - Power BI
@@ -64,7 +66,7 @@ It includes information about:
 
 ## Project Architecture
 
-Raw Data → Python Data Inspection & Cleaning → Exploratory Data Analysis → PostgreSQL → SQL Analytics → Power BI Dashboard → Business Insights
+Raw Data → Python Data Inspection & Cleaning → Exploratory Data Analysis → PostgreSQL Database → SQL Business Analysis → Power BI Dashboard → Business Insights
 
 ## Project Progress
 
@@ -118,6 +120,57 @@ Completed analysis in the following areas:
 
 Detailed findings and analysis limitations are documented in `docs/eda_findings.md`.
 
+### Phase 3: PostgreSQL Database Integration — Completed
+
+**Database Setup**
+- Installed and configured PostgreSQL 18.6.
+- Created the `ecommerce_analytics` database.
+- Established a Python-to-PostgreSQL connection using SQLAlchemy and psycopg2.
+
+**Database Design**
+- Designed and created eight relational tables:
+  - customers
+  - orders
+  - order_items
+  - payments
+  - reviews
+  - products
+  - sellers
+  - geolocation_by_zip
+- Implemented primary keys, foreign keys, and composite keys.
+- Created indexes on frequently joined columns.
+- Used surrogate primary keys for payment and review records.
+
+**Data Loading**
+- Developed a Python script to load cleaned CSV files into PostgreSQL.
+- Converted date columns into appropriate timestamp values.
+- Preserved nullable product attributes.
+- Loaded records in batches using Pandas and SQLAlchemy.
+
+**Database Validation**
+
+All eight tables matched their expected source record counts.
+
+| Table | Imported Records |
+|---|---:|
+| Customers | 99,441 |
+| Orders | 99,441 |
+| Order Items | 112,650 |
+| Payments | 103,886 |
+| Reviews | 99,224 |
+| Products | 32,951 |
+| Sellers | 3,095 |
+| Geolocation | 19,015 |
+| **Total** | **576,761** |
+
+Additional validation:
+- All eight tables passed primary-key uniqueness checks.
+- All six foreign-key relationships returned zero orphan records.
+- All 99,441 orders had valid purchase timestamps.
+- 96,476 orders had recorded customer delivery timestamps.
+
+Detailed implementation is documented in `docs/postgresql_implementation.md`.
+
 ## Project Structure
 
 ```text
@@ -128,7 +181,8 @@ ecommerce-revenue-intelligence/
 │   └── processed/
 │
 ├── docs/
-│   └── eda_findings.md
+│   ├── eda_findings.md
+│   └── postgresql_implementation.md
 │
 ├── notebooks/
 │
@@ -140,9 +194,11 @@ ecommerce-revenue-intelligence/
 │   ├── data inspection scripts
 │   ├── data cleaning scripts
 │   ├── validation scripts
-│   └── exploratory data analysis scripts
+│   ├── exploratory data analysis scripts
+│   └── load_data_to_postgres.py
 │
 ├── sql/
+│   └── 01_create_tables.sql
 │
 ├── powerbi/
 │
@@ -161,13 +217,17 @@ ecommerce-revenue-intelligence/
 
 ## Upcoming Phases
 
-- **Phase 3:** PostgreSQL database design and data loading.
-- **Phase 4:** SQL-based business analysis.
+- **Phase 4:** SQL-based business analysis using joins, aggregations, subqueries, CTEs, and window functions.
 - **Phase 5:** Power BI dashboard development using DAX.
 - **Phase 6:** Final business insights, documentation, and project presentation.
 
 ## Project Status
 
-<ins>Python data cleaning and exploratory data analysis completed.</ins>
+**Completed:**
+- Project setup and data acquisition.
+- Python data cleaning and exploratory data analysis.
+- PostgreSQL database design, data loading, and validation.
 
-PostgreSQL integration, SQL analytics, and Power BI dashboard development are planned next.
+**In Progress:** SQL business analysis.
+
+**Upcoming:** Power BI dashboards and final project documentation.
